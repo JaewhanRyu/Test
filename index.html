@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nurse Plan · 간호사 근무표 자동 생성</title>
+<meta name="description" content="간호사 명단과 오프 신청을 넣으면 병동 규칙을 지킨 한 달 근무표를 자동으로 만들어 주는 Windows 프로그램. 지금은 무료로 쓸 수 있어요.">
+<meta property="og:title" content="Nurse Plan · 간호사 근무표 자동 생성">
+<meta property="og:description" content="명단과 오프 신청만 넣으면 병동 규칙을 지킨 한 달 근무표가 만들어져요.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#141a33">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="mark.svg" alt="">Nurse Plan <small>by JH Studio</small></a>
+    <nav aria-label="메뉴">
+      <a class="hide-s" href="#rules">지키는 규칙</a>
+      <a class="hide-s" href="#how">사용 순서</a>
+      <a href="#download">다운로드</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1><span class="line">한 달 근무표,</span><span class="line">버튼 한 번에</span></h1>
+      <p class="lead">밤새 칸 채우던 근무표, 이제 맡겨 주세요. 간호사 명단과 오프 신청을 넣으면 우리 병동 규칙을 지킨 한 달 근무표를 만들어 드려요. 고칠 칸만 눌러서 바꾸고 바로 인쇄하세요.</p>
+      <div class="cta">
+        <a class="btn btn-dl" href="https://download.jhstudiogames.com/NursePlan-Setup.exe" download>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16.5h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Windows용 무료 다운로드
+        </a>
+        <span class="meta">버전 0.1.0 · 약 100MB<br>Windows 10·11 (64비트)</span>
+      </div>
+    </div>
+
+    <figure class="sheet" id="sheet" aria-label="Nurse Plan이 만든 근무표 예시">
+      <div class="sheet-head"><b>12월 근무표</b><span>내과 병동 · 앞 2주 미리보기</span></div>
+      <div class="grid" id="grid">
+<div class="h"></div>
+<div class="h">1<br>화</div>
+<div class="h">2<br>수</div>
+<div class="h">3<br>목</div>
+<div class="h">4<br>금</div>
+<div class="h sat">5<br>토</div>
+<div class="h sun">6<br>일</div>
+<div class="h">7<br>월</div>
+<div class="h">8<br>화</div>
+<div class="h">9<br>수</div>
+<div class="h">10<br>목</div>
+<div class="h x">11<br>금</div>
+<div class="h sat x">12<br>토</div>
+<div class="h sun x">13<br>일</div>
+<div class="h x">14<br>월</div>
+<div class="nm">김하늘</div>
+<div class="c D">D</div>
+<div class="c D">D</div>
+<div class="c E">E</div>
+<div class="c E">E</div>
+<div class="c O">O</div>
+<div class="c N">N</div>
+<div class="c N">N</div>
+<div class="c N">N</div>
+<div class="c O">O</div>
+<div class="c O">O</div>
+<div class="c D x">D</div>
+<div class="c D x">D</div>
+<div class="c E x">E</div>
+<div class="c O x">O</div>
+<div class="nm">박서연</div>
+<div class="c E">E</div>
+<div class="c E">E</div>
+<div class="c O">O</div>
+<div class="c D">D</div>
+<div class="c D">D</div>
+<div class="c E">E</div>
+<div class="c N">N</div>
+<div class="c N">N</div>
+<div class="c O">O</div>
+<div class="c O">O</div>
+<div class="c E x">E</div>
+<div class="c E x">E</div>
+<div class="c O x">O</div>
+<div class="c D x">D</div>
+<div class="nm">이지은</div>
+<div class="c N">N</div>
+<div class="c N">N</div>
+<div class="c O">O</div>
+<div class="c O">O</div>
+<div class="c D">D</div>
+<div class="c D">D</div>
+<div class="c E">E</div>
+<div class="c E">E</div>
+<div class="c O">O</div>
+<div class="c N">N</div>
+<div class="c N x">N</div>
+<div class="c N x">N</div>
+<div class="c O x">O</div>
+<div class="c O x">O</div>
+<div class="nm">최유진</div>
+<div class="c O">O</div>
+<div class="c D">D</div>
+<div class="c D">D</div>
+<div class="c E">E</div>
+<div class="c E">E</div>
+<div class="c O">O</div>
+<div class="c O">O</div>
+<div class="c D">D</div>
+<div class="c E">E</div>
+<div class="c N">N</div>
+<div class="c N x">N</div>
+<div class="c O x">O</div>
+<div class="c O x">O</div>
+<div class="c E x">E</div>
+<div class="nm">정민지</div>
+<div class="c D">D</div>
+<div class="c E">E</div>
+<div class="c E">E</div>
+<div class="c N">N</div>
+<div class="c N">N</div>
+<div class="c O">O</div>
+<div class="c O">O</div>
+<div class="c E">E</div>
+<div class="c E">E</div>
+<div class="c O">O</div>
+<div class="c D x">D</div>
+<div class="c D x">D</div>
+<div class="c E x">E</div>
+<div class="c N x">N</div>
+<div class="nm">한소희</div>
+<div class="c E">E</div>
+<div class="c O">O</div>
+<div class="c D">D</div>
+<div class="c D">D</div>
+<div class="c E">E</div>
+<div class="c E">E</div>
+<div class="c N">N</div>
+<div class="c N">N</div>
+<div class="c N">N</div>
+<div class="c O">O</div>
+<div class="c O x">O</div>
+<div class="c D x">D</div>
+<div class="c E x">E</div>
+<div class="c E x">E</div>
+<div class="nm">윤다현</div>
+<div class="c N">N</div>
+<div class="c N">N</div>
+<div class="c N">N</div>
+<div class="c O">O</div>
+<div class="c O">O</div>
+<div class="c N">N</div>
+<div class="c N">N</div>
+<div class="c N">N</div>
+<div class="c O">O</div>
+<div class="c O">O</div>
+<div class="c N x">N</div>
+<div class="c N x">N</div>
+<div class="c O x">O</div>
+<div class="c O x">O</div>
+      </div>
+      <figcaption class="sheet-foot"><span>D 데이 · E 이브닝 · N 나이트 · O 오프</span><span class="ok">오프 신청 모두 반영, 필수 규칙 위반 0건</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" id="rules">
+  <div class="wrap">
+    <h2>병동에서 쓰는 규칙 그대로 지켜요</h2>
+    <p class="intro">반드시 지켜야 하는 규칙과, 가능하면 맞추는 규칙을 나눠서 계산해요. 다 지킬 수 없는 달에는 어떤 날짜의 어떤 규칙이 부딪히는지 먼저 알려 드려요.</p>
+    <div class="rules">
+      <div class="must">
+        <h3>꼭 지키는 규칙</h3>
+        <p class="sub">하나라도 어기면 근무표를 만들지 않아요.</p>
+        <ul>
+          <li>오프·연차·근무 신청은 100% 반영</li>
+          <li>근무마다 필요한 최소 인원, 차지 가능한 사람 1명 이상</li>
+          <li>나이트는 최대 3개 연속, 나이트 뒤에는 오프</li>
+          <li>E 다음 날 D, N 다음 날 D·E 같은 역순 근무 금지</li>
+          <li>같이 넣으면 안 되는 사람(금지쌍)은 같은 근무에 배치 안 함</li>
+          <li>임신·건강 사유 나이트 제외, 고정 근무(keep) 그대로</li>
+        </ul>
+      </div>
+      <div class="soft">
+        <h3>가능하면 맞추는 규칙</h3>
+        <p class="sub">여러 안을 비교해서 가장 고른 근무표를 골라요.</p>
+        <ul>
+          <li>나이트 개수와 주말·공휴일 근무를 사람마다 고르게</li>
+          <li>과근무는 신청한 사람에게 먼저, 나머지는 균등하게</li>
+          <li>나이트 뒤 오프 2일, N-O-D나 N-O-N 같은 근무 피하기</li>
+          <li>D 위주·E 위주처럼 사람마다 원하는 근무 쪽으로</li>
+          <li>연속 근무일은 병동에서 정한 날수 이내로</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <h2>처음 한 번 설정하면, 다음 달부터는 신청만 받으면 돼요</h2>
+    <p class="intro">처음 설정은 10분 정도면 끝나요. 화면마다 Tip 버튼을 누르면 사용법이 차례로 나와요.</p>
+    <ol class="steps">
+      <li><b>병동 설정</b><span>사용하는 근무, 요일별 필요 인원, 나이트 규칙</span></li>
+      <li><b>간호사 명단</b><span>이름, 연차, 가능한 근무와 위주 근무</span></li>
+      <li><b>금지쌍</b><span>같은 근무에 넣지 않을 사람끼리 묶기</span></li>
+      <li><b>근무 신청</b><span>달력 칸을 칠해서 오프·연차·근무 신청 입력</span></li>
+      <li><b>근무표 생성</b><span>만든 안을 비교하고, 칸을 눌러 고친 뒤 A4로 인쇄</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="data">
+  <div class="wrap data">
+    <div>
+      <h2>근무표는 먼저 내 컴퓨터에 저장돼요</h2>
+      <p class="intro" style="margin-bottom:0">인터넷이 끊겨도 프로그램은 그대로 켜지고 근무표도 그대로 만들 수 있어요. 로그인은 구글이나 네이버 계정으로 해요. 비밀번호를 따로 만들 필요가 없어요.</p>
+    </div>
+    <dl>
+      <dt>다른 컴퓨터에서 이어서</dt>
+      <dd>로그인하면 고친 내용이 자동으로 백업돼서, 집 컴퓨터에서도 같은 근무표를 열 수 있어요.</dd>
+      <dt>모으는 정보는 최소한으로</dt>
+      <dd>로그인에 필요한 이름과 이메일만 받아요. 근무표 내용은 백업 말고는 쓰지 않아요. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에 있어요.</dd>
+      <dt>지금은 무료</dt>
+      <dd>모든 기능을 무료로 쓸 수 있어요. 나중에 유료 요금제가 생기면 최소 30일 전에 프로그램과 이 홈페이지에서 먼저 알려 드려요.</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<section class="download" id="download">
+  <div class="wrap">
+    <div>
+      <h2>Nurse Plan 내려받기</h2>
+      <p>설치 파일을 받아 실행하면 바탕화면에 Nurse Plan 아이콘이 생겨요.</p>
+      <a class="btn btn-dl" href="https://download.jhstudiogames.com/NursePlan-Setup.exe" download>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16.5h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Windows용 무료 다운로드
+      </a>
+      <p class="spec">버전 0.1.0 · 약 100MB · Windows 10·11 (64비트)<br>새 버전이 나오면 프로그램을 켤 때 알려 드려요.</p>
+    </div>
+    <div class="howto">
+      <h3>"Windows의 PC 보호" 창이 뜨면</h3>
+      <p>새로 나온 프로그램이라 Windows가 한 번 확인을 요청할 수 있어요. 아래처럼 하면 설치돼요.</p>
+      <ol>
+        <li>창에서 <kbd>추가 정보</kbd>를 눌러요.</li>
+        <li>게시자 아래 나오는 <kbd>실행</kbd>을 눌러요.</li>
+        <li>설치가 끝나면 Nurse Plan을 열고 구글이나 네이버로 로그인해요.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="links">
+      <a class="strong" href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
+      <a href="mailto:contact@jhstudiogames.com">문의 contact@jhstudiogames.com</a>
+    </div>
+    <span class="copy">© 2026 JH Studio</span>
+    <p class="biz">상호 제이에이치스튜디오(JH Studio) · 대표 류재환 · 사업자등록번호 575-40-01697 · 서울특별시 관악구 보라매로 8, 2층 202호 2(봉천동)</p>
+  </div>
+</footer>
+
+<script>
+// 첫 화면 근무표: 날짜 순서대로 칸이 한 번 채워짐 (움직임 줄이기 설정이면 바로 보여 줌)
+(function () {
+  var sheet = document.getElementById('sheet');
+  if (!sheet || matchMedia('(prefers-reduced-motion: reduce)').matches) { sheet && sheet.classList.add('done'); return; }
+  var cells = Array.prototype.slice.call(sheet.querySelectorAll('.c'));
+  var cols = 14, saved = cells.map(function (c) { return c.className; });
+  cells.forEach(function (c) { c.className = 'c' + (/\bx\b/.test(c.className) ? ' x' : ''); });
+  var day = 0;
+  function step() {
+    for (var i = day; i < cells.length; i += cols) cells[i].className = saved[i];
+    day++;
+    if (day < cols) setTimeout(step, 90); else setTimeout(function () { sheet.classList.add('done'); }, 250);
+  }
+  setTimeout(step, 500);
+})();
+</script>
+</body>
+</html>
